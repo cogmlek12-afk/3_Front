@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .area {
+            border: 1px double khaki; 
+            width: 300px;
+            min-height: 50px;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        .active {
+            background-color: antiquewhite;
+        }
+        
+        .on {
+            font-weight:bold;
+            color: aquamarine;
+
+        }
+    </style>
+</head>
+<body>
+     <h1>DOM 요소 조작</h1>
+     <h3>속성과 스타일 변경</h3>
+     <div id="box" class="area">빨간토마토</div>
+
+     <button onclick="change();">변경</button>
+
+     <script>
+        function change() {
+
+            const tomato = document.querySelector("#box")
+
+            tomato.style.color = "green";
+            tomato.style.backgroundColor = "red";
+
+            tomaot.setAttribute('data-role','admin');
+
+            console.log (tomato.style.backgroundColor);
+
+            console.log(tomato.getAttribute('data-role'));
+
+
+        }
+     </script>
+
+     <h3> classList를 사용하여 제어</h3>
+
+     <div class="area" id="classBox">classBox영역</div>
+     <button onclick="addAndRemove('add');">add</button>
+     <button onclick="addAndRemove('remove');">remove</button>
+     <button onclick="toggle();">toggle</button>
+     <button onclick="checkClass();">check</button>
+    
+     <script>
+        function addAndRemove(type) {
+
+            console.log(type);
+
+           const box = document.querySelector('#classBox');
+
+           switch (type) {
+                   case 'add' :
+                    box.classList.add('active');
+                    break;
+                    
+                   case 'remove':
+                    box.classList.remove('active');
+                    break;
+
+           }
+        }
+    
+        function toggle() {
+
+
+            const box = document.querySelector("#classBox");
+            box.classList.toggle('active');
+        }
+    
+
+            
+        function checkClass() {
+
+            const box = document.querySelector("#classBox");
+
+            const hasActive = box.classList.contains('active');
+            console.log("active 클래스 존재여부 : " + hasActive);
+
+            if (hasActive) {
+                alert('active 클래스 존재(확인)');
+            }
+
+        }
+    
+    
+    </script>
+
+    <h3></h3>
+    <div class="area" id="wrap"></div>
+    <button onclick="addElement();">요소 추가</button>
+    <button onclick="removeLast();">마지막 요소 제거</button>
+    <button onclick="removeAll();">내부 요소 모두 제거</button>
+
+
+    <script>
+        
+        function addElement() {
+
+
+            const h6Ele = document.createElement("h6");
+            h6Ele.textContent = "추가된 요소";
+
+
+           const wrap = document.querySelector("#wrap");
+
+           wrap.appendChild(h6Ele);
+                      
+
+        }
+    
+        function removeAll() {
+            const wrap = document.querySelector("#wrap");
+            wrap.textContent = "";
+        }
+    
+        function removeLast() {
+
+           const h6List = document.querySelectorAll("#wrap h6");
+
+           console.log(h6List.length);
+
+           if (h6List.length > 0) {
+
+
+            h6List[h6List.length - 1 ].remove();
+           }else {
+            
+                alert("삭제할 항목없음");
+
+           }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <style>
+    .area {
+    border: 1px solid #110d0d;
+    width: 300px;
+    min-height: 50px;
+    padding: 8px;
+    margin: 8px 0;
+    }
+
+    </style>
+</head>
+<body>
+    <h1>window객체</h1>
+    <p>자바스크립트의 최상위 객체로 브라우저 창을제어 <br>
+    document 외에도 location, screen, navigator, history 등의 객체포함
+</p>
+
+<h3>타이머 함수 (setTimeout / setInterval) </h3>
+
+<p>
+     -setTimeout : 지정한 시간이 지난 후 함수를 1회 실행 <br>
+     -setInterval : 지정한 시간 간격마다 함수를 반복실행
+</p>
+
+<button onclick="timerTest();">2초 뒤 1회 실행</button>
+<button onclick="startClock();">시계 시작</button>
+<button onclick="stopClock();">시계 정지</button>
+<div class="area" id ="area1"></div>
+
+
+
+
+
+
+<script>
+    function timerTest() {
+        console.log("---timerTest시작---");
+
+        const timer = setTimeout(function() {
+
+            document.querySelector("#area1").style.backgroundColor = 'skyblue';
+
+
+        }, 2*1000) 
+
+       // clearTimeout(timer);
+
+        console.log("--끝--");
+    }
+
+    let timer2 = null;
+
+
+    function startClock() {
+
+       timer2 = setInterval(function(){
+
+        const now = new Date();
+
+        const hours = now.getHours();
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+
+       document.getElementById("area1").textContent =
+   `${hours}:${minutes}:${seconds}`;
+            }, 1000);
+        }
+
+    
+    function stopClock() {
+
+        clearInterval(timer2);
+
+    }
+
+
+</script>
+
+   <h3>팝업창 열기/닫기</h3>
+   <h4>window.open()</h4>
+
+   <button onclick="openPopup();"> 네이버 팝업 열기 </button>
+
+   <script>
+    function openPopup() {
+
+        const popup = window.open("https://www.naver.com", 
+        "naverPopup", "width=500, height=500");
+    
+    
+    setTimeout(function() {
+
+        popup.close();
+
+    } ,2000);
+    }
+
+
+   </script>
+
+   <h3>주소창 제어 : location </h3>
+
+   <button onclick="console.log(location);">location 객체확인</button>
+   <button onclick="location.reload();">페이지 새로고침</button>
+   <button onclick="location.href = 'https://www.naver.com'"";>페이지 이동 연결</button>
+   <button onclick="location.replace('https://www.naver.com');"">페이지 이동 연결/돌아가기 불가?</button>
+
+   <h3> 그 외 객체들 : history, screen, navigator </h3>
+   <button onclick="history.back()";>뒤로가기</button>
+   <button onclick="console.log(screen);">screen</button>
+   <button onclick="console.log(navigation);">navigator 객체 확인 </button>
+</body>
+</html>

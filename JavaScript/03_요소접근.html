@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM 요소 접근</title>
+
+    <style> 
+        .area {
+            border: 1px dotted pink;
+            width: 300px;
+            min-height: 50px;
+            padding: 8px;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>DOM 요소에 접근하기
+        <h3>아이디로 접근 - getElementById(아이디명)</h3>
+        <div class="area" id="area1"></div>
+        <button onclick="accessId();">아이디로 접근</button>
+    </h1>
+    
+    <script>
+        function accessId() {
+
+            
+         const area1 = document.getElementById("area1");
+
+         area1.textContent = "아이디로 정상 접근";
+         area1.style.backgroundColor = "yellow";
+
+        }
+    </script>
+
+    <h3>태그명으로 접근 -  getElementsByTagName(태그명)</h3>
+    <ul>
+        <li>li 태그내용</li>
+        <li>li 태그내용</li>
+        <li>li 태그내용</li>
+    </ul>
+    <button onclick="accessTag();">태그로 접근하기</button>
+
+    <script>
+        function accessTag() {
+            const liList = document.getElementsByTagName("li");
+
+            console.log(`li요소개수: ${liList.length}`);
+
+            for(let i = 0; i < liList.length; i++) {
+                 
+                liList[i].textContent = i + "번째 li";
+
+                console.log(liList[i].textContent);
+            }
+        }
+    </script>
+
+    <h3>
+        CSS 선택자로 접근
+        -querySelecor / querySelectorAll
+    </h3>
+    <div id="area2">점심 : 김밥2라면1</div>
+    <p class="item">아이템 A</p>
+    <p class="item">아이템 B</p>
+    <p class="item">아이템 C</p>
+    <button onclick="accessSelector();">선택자로 접근</button>
+
+    <script>
+        function accessSelector() {
+
+            const one = document.querySelector("#area2");
+            console.log(one);
+
+            one.style.fontWeight = "bold";
+
+
+            const all = document.querySelectorAll(".item");
+            console.log(all);
+
+            all.forEach(function(item, index) {
+ 
+             item.style.color = "red";
+
+            });
+
+        }
+    </script>
+</body>
+</html>

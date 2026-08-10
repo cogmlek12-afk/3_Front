@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>입력 양식 태그</title>
+</head>
+<body>
+    <h2>입력 양식 태그</h2>
+
+    <h3> input 태그 </h3>
+    <p> 
+        
+        사용자에게 값을 입력 받을 수 있는 텍스트 상자, 체크박스 표시태그
+
+    </p>
+
+    아이디 : <input type="text"> <br>
+    비밀번호 : <input type="password"> <br>
+    성별 : <input type="radio" name="gender"> 남자
+    <input type="radio"name="gender"> 여자 <br>
+
+    <input type="submit" +9
+    value="회원가입">
+
+    <hr>
+
+    <h2> 폼 form 태그 </h2>
+
+<h4>속성 </h4>
+<ul>
+    <li>action : 요청 서버 주소</li>
+    <li>method : 요청 전송 방식
+        <ul>
+            <li> get방식 : 요청 시 사용자가 입력한 값들이 url에 노출</li>
+            <li> post방식 : 요청 시 사용자가 입력한 값들이 url에 노출안됨</li></ul>
+    </li>
+
+</ul>
+
+<form action="" method=""></form>
+   검색어 : <input type="text" name="keyword">
+   <input type="submit" value="검색"> 
+
+   <br>
+
+   <h2> 유튜브 검색 </h2>
+   <form action="https://www.youtube.com/results" method="">
+    검색어 : <input type="text" name="search_query">
+    <input type="submit" value="검색">
+   </form>
+
+
+    <h2> 네이버 검색 </h2>
+    <form action="https://search.naver.com/search.naver" method="">
+ 검색어 : <input type="text" name="query">
+ <input type="submit" value="검색">
+
+    </form>
+</form>
+
+<h3>post 방식 테스트 </h3>
+<form action="" method="">
+    <label>
+        아이디 : 
+        <input type="text" name="userId" placeholder="아이디입력"> <br>
+
+        비밀번호 : 
+        <input type="password" name="password" placeholder="비밀번호">
+
+    </label> <br>
+
+    <input type="submit" value= "로그인">
+</form>
+
+<hr>
+
+<h2> 그 외 입력태그들 </h2>
+<form action="test" method="post">
+
+    <label> 
+        <input type="radio" name="gender" value="남자"> 남자
+    </label>
+
+    <label>
+        <input type="radio" name="gender" value="여자" checked> 여자
+    </label>
+    <br>
+
+   <p> 나이대 </p>
+    <label>
+   <input type="radio" name="age" value="20" >20대
+</label>
+    <label>
+   <input type="radio" name="age" value="30" >30대
+</label>
+    <label>
+   <input type="radio" name="age" value="40" >40대
+</label>
+
+<p> 취미 (중복가능) </p>
+<label>
+    <input type="checkbox" name="hobby" value="산책" >산책 
+</label>
+<label>
+    <input type="checkbox" name="hobby" value="간식" >간식 
+</label>
+<label>
+    <input type="checkbox" name="hobby" value="눕기" >눕기
+</label>
+
+
+<p>시험점수</p>
+<input type="number" name="score"
+        min="0" max="100" step="10">
+
+<p> 생일 </p>
+   <input type="date" name="birth">
+
+<hr>
+
+<p> 주말 계획 </p>
+<textarea name="plan" rows="5" cols="10" style="resize: none;""> 잘거야 </textarea>
+
+    <br> <br>
+
+        <input type="submit" value="선택">
+
+</form>
+
+
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS 데이터 입출력</title>
+
+    <style>
+        .area {
+            border: 1px solid purple;
+            min-height: 60px;
+            padding: 8px;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>자바스크립트 기본 객체</h2>
+    <ul>
+        <li>window : 브라우저 창마다 생성되는 객체 (window.함수 사용 시 window. 생략가능)</li>
+        <li>document : window.document / 
+                       현재브라우저에 표시된 DOM을 관리하는 객체</li>
+    </ul>
+
+    <hr>
+
+    <h1> 데이터 입출력 </h1>
+
+    <h2> 데이터 출력 메소드</h2>
+
+    <p>
+        출력방식 : alert / console.log / document.write
+    </p>
+
+    <button onclick="outputTest();">문서에 출력</button>
+    <script>
+        function outputTest() {
+
+            document.write("<h1>점심메뉴 : 김밥</h1>");
+        }
+    </script>
+
+    <h3> 특정 DOM 요소에 데이터 출력 </h3>
+    <p>
+        출력방식 : innerHTML / innerText / textContent
+    </p>
+    <div id="area1" class="area">재밌당 </div>
+    <button onclick="innerHTMLTest();">innerHTML 사용</button>
+    <button onclick="innerTextTest();">innerText 사용</button>
+    <button onclick="textContentTest();">textContent 사용</button>
+
+    <script>
+        function innerHTMLTest() {
+
+            const area1 = document.getElementById("area1");
+
+            area1.innerHTML = "<h3> 구라임 </h3>";
+        }
+        function innerTextTest() {
+
+            const area1 = document.getElementById("area1");
+
+            area1.innerText = "<h3> 내용변경 </h3>";
+            console.log(area1.innerText);
+            console.log(area1.textContent);
+        }
+
+        function textContentTest() {
+
+            const area1 = document.getElementById("area1");
+
+            area1.innerText = "<h3> 내용변경? </h3>";
+            
+            console.log(area1.textContent);
+        }
+    </script>
+
+    <h2> 데이터 입력 메소드 </h2>
+    <p>
+        prompt("메세지") : 사용자에게 메시지와 입력창을 표시 <br>
+        - [확인] 클릭시 : 입력된 값 반환 <br>
+        - [취소] 클릭시 : null 반환
+    </p>
+
+    <button onclick="promptTest();">입력받기</button>
+    <div class="area" id="area2"></div>
+
+    <script>
+        function promptTest() {
+
+            const name = prompt("이름을 입력하세용");
+
+            const age = prompt("나이 입력하세용");
+
+            const area2 = document.querySelector("#area2");
+
+            if (name == null || age == null); {
+                area2.textContent = "입력이 취소됨";
+                return;
+            }
+
+            
+           // area2.textContent = "이름 : " + name + ", 나이 : " + age;
+
+              area2.textContent = `이름: ${name}, 나이: ${age}`;
+
+        }
+    </script>
+
+    <h4>input 요소의 value 읽기</h4>
+
+    아이디: <input type="text" id= "userId"> <br>
+    비밀번호: <input type="password" id="userPwd"> <br>
+    <button onclick="inputTest();"> 입력값 확인 </button>
+    <div class="area" id="area3"></div>
+    <script>
+        function inputTest() {
+            
+            const idElement= document.querySelector("#userId");
+
+            const pwdElement = document.querySelector("#userPwd");
+
+            const id = idElement.value;
+            const pwd = pwdElement.value;
+
+            document.querySelector("#area3").textContent = `아이디: ${id}, 비밀번호: ${pwd}`;
+        }
+    </script>
+
+    <h2> 동적 이미지 출력 </h2>
+
+
+    <button onclick="showImage();"> 이미지 출력</button>
+    <div class="area" id="imgArea"></div>
+
+
+
+    <script>
+        function showImage() {
+            document.querySelector("#imgArea").innerHTML = 
+            `<img src="./public/thumbnail.png" width="100%" alt="테스트 이미지"> `;
+        }
+    </script>
+    <br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

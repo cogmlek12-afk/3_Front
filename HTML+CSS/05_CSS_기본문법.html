@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <br><br><br>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> CSS 기본 문법 </title>
+
+    <style>
+*{
+    margin: 0;       /*바깥쪽 여백 0으로 초기화*/
+    padding: 0;      /*안쪽 여백 0으로 초기화*/
+}
+
+       body {
+                  background-color: rgb(246, 227, 203);
+                  font-weight : 500; 
+       }
+
+       p {
+                 color :rgb(50, 43, 30);
+                 font-size: 18px;
+                 line-height: 24px;
+       }
+
+       .lunch{
+        
+        font-weight: 900;
+        color: aqua;
+    
+    }
+
+
+    #feel {
+           background-color: rgb(237, 133, 209);
+           text-decoration: #ffffff;
+
+    }
+        
+    div{
+        padding: 20px 10px 50px 30px;
+        margin: 24px;
+        border: 1px solid salmon
+        }
+     
+
+             .box p {
+                color: rgb(228, 90, 205);
+             }
+
+             .box > p {
+                color: rgb(21, 29, 244);
+             }
+
+    </style>
+</head>
+<body>
+    <h1 style="color: rgb(144,96, 8);">CSS 기본 문법 </h1>
+
+    <h2>선택자</h2>
+    <P>
+특정 html 요소를 선택하고자 할 때 사용하는 방식<br>
+        해당 요소를 선택해서 원하는  <b>스타일</b>과 <b>기능</b>을 적용시킬 수 있음 
+    </P>
+        
+    <h3>선택자 종류</h3>
+      <ul>
+    <li>전체 선택자 : *</li>
+    <li>태그 선택자 : 태그명</li>
+    <li>아이디 선택자 : #아이디명</li>
+    <li>클래스 선택자 : .클래스명</li>
+</ul>
+
+<br><br><br>
+
+<hr>
+
+<p>
+
+    이부분은 p태그의 스타일이 적용됨 <br>
+    다음 단어는 클래스 속성으로 강조됨 <br>
+    <span class="lunch">고기</span>
+</p>
+
+<p id="feel">
+       잠온다
+
+</p>
+
+<hr>
+
+<h3> 관계 선택자 테스트 </h3>
+
+<div> <!--부모요소-->
+   <p> <!--자식요소-->
+         div 태그 내의 p태그영역
+   </p>
+</div>
+
+<div class="box">
+    <p>
+        역.box 태그 내의 p태그 영역
+    </p>
+
+<div>
+    <p>
+        여기는 .box내부의 div 태그영역
+    </p>
+</div>
+
+</body>
+</html>

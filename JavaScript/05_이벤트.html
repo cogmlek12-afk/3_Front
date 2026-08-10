@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS 이벤트</title>
+
+
+    <style>
+  .area {
+    border: 1px solid #110d0d;
+    width: 300px;
+    min-height: 50px;
+    padding: 8px;
+    margin: 8px 0;
+  } 
+
+    </style>
+</head>
+<body>
+    <h1> 자바 스크립트 이벤트 </h1>
+    <p>* 이벤트 : 브라우저에서 발생하는 사용자의 동작이나 상태변화의미
+                (click, keydown, keyup, drag, submit, load 등 ) <br>
+</p>
+
+    
+    <h3>[1] 고전 이벤트 모델 </h3>
+    <b> element.onclick = 함수</b>
+    <p>
+        동일한 이벤트에 하나의 핸들러만 등록가능(덮어씀)
+        onclick = null 로 제거가능......
+    </p>
+
+     <button id="btn1">실행</button>
+     <button id="btn2">이벤트 제거</button>
+     <div class="area" id="area1"></div>
+
+     <script>
+            const bt1 = document.querySelector("#btn1") ;
+            const bt2 = document.querySelector("#btn2");
+            const area1 = document.querySelector("#area1");
+
+            //console.log(btn1,btn2,area1);
+
+            btn1.onclick = function() {
+
+                area1.innerHTML += "[실행] 버튼이 클릭됨 <br>";
+
+            }
+
+            btn2.onclick = function() {
+
+                btn1.onclick = null;
+
+
+                area1.innerHTML += "[실행] 버튼 이벤트 제거<br>"
+            }
+     </script>
+
+     <h3>표준 이벤트 모델</h3>
+     <h4>element.addEventListener(이벤트명, 핸들러)</h4>
+     <p>
+         동일한 이벤트에 여러 핸들러 등록가능
+         removeEventListener()로 특정 핸들러 제거가능
+
+     </p>
+
+     <button id="btn3">실행</button>
+     <div class="area" id="area2"></div>
+
+     <script>
+        const btn3 = document.getElementById("btn3");
+        const area2 = document.getElementById("area2");
+
+        function handler1() {
+            area2.innerHTML += "핸들러1 함수 실행 <br>";
+        }
+
+        function handler2() {
+            area2.innerHTML += "핸들러2 함수 실행 <br>";
+        }
+
+        btn3.addEventListener('click',handler1);
+        btn3.addEventListener('click',handler2);
+
+
+
+
+        btn3.removeEventListener('click', handler1); 
+
+        btn3.addEventListener('mouseeneter', () => 
+        {console.log("마우스진입(츄가)")
+
+    });
+    btn3.removeEventListener('mouseenter', () => {
+        console.log("마우스진입(츄가)")
+    });
+        
+     </script>
+
+     <h3>event 객체</h3>
+     <h4>target / currentTarget</h4>
+
+     <button id="btn4">
+        <span>버튼안의 span</span>
+        </button>
+     <div class="area" id="area3"></div>
+
+     <script>
+         const btn4 = document.querySelector("#btn4");
+
+        /* btn4.addEventListener("click", function(event) {
+ 
+            console.log(event.target);
+            console.log(event.currentTarget);
+            
+
+            console.log(this);
+
+         });
+         */
+
+         btn4.addEventListener("click", (event)=> {
+            
+            console.log(event.target);
+            console.log(event.currentTarget);
+            console.log( this );
+            
+
+            document.querySelector("#area3").textContent = 
+            `target : ${event.target.tagname} / currentTarget: ${event.currentTarget-tagname}`;
+
+         });
+
+
+     </script>
+
+     <h3> 기본 동작 막기 </h3>
+     <h4> event.preventDefault</h4>
+
+     <form  id="my-form">
+        <input type="text" placeholder="아이디 입력">
+        <button type="submit">제출</button>
+    </form>
+
+    <div class="area" id="area4"></div>
+
+    <script>
+        const myForm = document.getElementById('my-form');
+
+        myForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            document.getElementById("area4").textContent = 
+            "폼 제출 이벤트 감지 (새로고침 방지)";
+
+        });
+  </script>
+</body>
+</html>
